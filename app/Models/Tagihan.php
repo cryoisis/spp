@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
     'tahun',
     'nominal',
     'jatuh_tempo',
+    'diterbitkan_pada',
 ])]
 class Tagihan extends Model
 {
@@ -42,6 +43,7 @@ class Tagihan extends Model
             'tahun' => 'integer',
             'nominal' => 'integer',
             'jatuh_tempo' => 'date',
+            'diterbitkan_pada' => 'date',
         ];
     }
 

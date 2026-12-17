@@ -64,6 +64,7 @@
                     <tr>
                         <th>Bulan</th>
                         <th class="text-right">Nominal</th>
+                        <th>Diterbitkan</th>
                         <th>Jatuh Tempo</th>
                         <th>Status</th>
                         <th>Tanggal Bayar</th>
@@ -78,6 +79,7 @@
                         <tr>
                             <td data-label="Bulan" class="font-medium text-slate-900">{{ \App\Services\Semester::namaBulan($tagihan->bulan) }} {{ $tagihan->tahun }}</td>
                             <td data-label="Nominal" class="text-right font-medium text-slate-900">{{ rupiah($tagihan->nominal) }}</td>
+                            <td data-label="Diterbitkan">{{ $tagihan->diterbitkan_pada ? tanggal_indonesia($tagihan->diterbitkan_pada) : '-' }}</td>
                             <td data-label="Jatuh Tempo">{{ tanggal_indonesia($tagihan->jatuh_tempo) }}</td>
                             <td data-label="Status">
                                 <div class="flex flex-wrap gap-1 max-md:justify-end">

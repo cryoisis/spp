@@ -17,6 +17,14 @@ beforeEach(function () {
     Storage::fake('local');
 });
 
+it('menampilkan satu formulir login untuk semua jenis akun', function () {
+    $this->get('/login')
+        ->assertOk()
+        ->assertSee('Username, NIS, atau NIK wali')
+        ->assertDontSee('tab-masuk')
+        ->assertDontSee('jenis_akun');
+});
+
 it('mengarahkan staf ke beranda sesuai role saat login dengan username', function () {
     $bendahara = User::factory()->bendahara()->create();
 
@@ -73,7 +81,7 @@ it('mengizinkan portal login dengan NIS dan kata sandi akun santri', function ()
     $this->post('/login', [
         'identifier' => '2026999',
         'password' => 'rahasia123',
-    ])->assertRedirect(route('portal.tagihan'));
+    ])->assertRedirect(route('portal.dashboard'));
 
     $this->assertAuthenticatedAs($akun);
 });

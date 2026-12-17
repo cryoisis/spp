@@ -9,59 +9,48 @@
 <body class="min-h-full font-sans text-slate-800 antialiased">
     <main class="flex min-h-screen items-center justify-center px-4 py-10">
         <div class="w-full max-w-sm space-y-6">
-            <div class="flex flex-col items-center gap-3 text-center">
+            <header class="flex flex-col items-center gap-3 text-center">
                 <span class="inline-flex size-12 items-center justify-center rounded-lg bg-mic-950 text-sm font-bold text-white">SPP</span>
                 <div>
                     <h1 class="text-lg font-semibold text-slate-900">{{ config('spp.nama_lembaga') }}</h1>
                     <p class="text-sm text-slate-500">Sistem Informasi Pembayaran SPP</p>
                 </div>
-            </div>
+            </header>
 
             <x-card>
-                <div class="mt-5 space-y-5">
+                <div class="space-y-5">
+                    <div>
+                        <h2 class="text-base font-semibold text-slate-900">Masuk ke aplikasi</h2>
+                        <p class="mt-1 text-sm text-slate-500">Gunakan akun yang telah didaftarkan.</p>
+                    </div>
+
                     @include('partials.pesan')
 
-                    <form id="form-masuk" method="POST" action="{{ route('login') }}" class="space-y-4">
+                    <form method="POST" action="{{ route('login') }}" class="space-y-4">
                         @csrf
                         <div>
-                            <label for="identifier" id="label-identifier" class="mb-1 block text-sm font-medium text-slate-700">Username staf</label>
-                            <x-input id="identifier" name="identifier" :value="old('identifier')" autocomplete="username" required autofocus aria-describedby="bantuan-identifier" />
-                            <p id="bantuan-identifier" class="mt-1 text-xs text-slate-500">Masukkan username yang diberikan Bendahara.</p>
+                            <label for="identifier" class="mb-1 block text-sm font-medium text-slate-700">Username, NIS, atau NIK wali</label>
+                            <x-input
+                                id="identifier"
+                                name="identifier"
+                                :value="old('identifier')"
+                                autocomplete="username"
+                                required
+                                autofocus
+                                aria-describedby="bantuan-identifier"
+                            />
+                            <p id="bantuan-identifier" class="mt-1 text-xs text-slate-500">Masukkan identitas akun Anda.</p>
                         </div>
 
                         <x-field label="Kata sandi" for="password">
                             <x-input id="password" name="password" type="password" autocomplete="current-password" required />
                         </x-field>
 
-                        <x-button type="submit" icon="shield" class="w-full">Masuk</x-button>
+                        <x-button type="submit" class="w-full">Masuk</x-button>
                     </form>
                 </div>
             </x-card>
-
         </div>
     </main>
-
-    <script>
-        (function () {
-            const tabs = document.querySelectorAll('.tab-masuk');
-            const label = document.getElementById('label-identifier');
-            const bantuan = document.getElementById('bantuan-identifier');
-
-            const aktif = (tombol) => {
-                tabs.forEach((tab) => tab.setAttribute('aria-selected', tab === tombol ? 'true' : 'false'));
-
-                if (tombol.dataset.jenis === 'portal') {
-                    label.textContent = 'NIS santri atau NIK wali';
-                    bantuan.textContent = 'Gunakan NIS santri atau NIK wali yang telah dihubungkan Bendahara.';
-                } else {
-                    label.textContent = 'Username staf';
-                    bantuan.textContent = 'Masukkan username yang diberikan Bendahara.';
-                }
-            };
-
-            tabs.forEach((tab) => tab.addEventListener('click', () => aktif(tab)));
-            aktif(tabs[0]);
-        })();
-    </script>
 </body>
 </html>

@@ -12,6 +12,8 @@ use Carbon\CarbonImmutable;
  */
 final class SinkronTagihanService
 {
+    public function __construct(private NotifikasiService $notifikasi) {}
+
     /**
      * @return int Jumlah tagihan yang baru dibuat.
      */
@@ -37,12 +39,15 @@ final class SinkronTagihanService
         $dibuat = 0;
         $bulanList = Semester::bulan($tarif->tahun_ajaran, $tarif->semester);
         $rincian = Semester::rincianNominal($tarif->nominal_semester);
+        $periodeLabel = Semester::labelPeriode($tarif->tahun_ajaran, $tarif->semester);
 
         Santri::query()
             ->where('aktif', true)
-            ->chunkById(100, function ($santriList) use ($tarif, $bulanList, $rincian, &$dibuat) {
+            ->chunkById(100, function ($santriList) use ($tarif, $bulanList, $rincian, $periodeLabel, &$dibuat) {
                 foreach ($santriList as $santri) {
-                    $dibuat += $this->sinkronSantri($santri, $tarif, $bulanList, $rincian);
+                    $jumlah = $this->sinkronSantri($santri, $tarif, $bulanList, $rincian);
+                    $dibuat += $jumlah;
+                    $this->notifikasi->tagihanDiterbitkan($santri, $jumlah, $periodeLabel);
                 }
             });
 
@@ -63,7 +68,9 @@ final class SinkronTagihanService
         TarifSpp::query()->each(function (TarifSpp $tarif) use ($santri, &$dibuat) {
             $bulanList = Semester::bulan($tarif->tahun_ajaran, $tarif->semester);
             $rincian = Semester::rincianNominal($tarif->nominal_semester);
-            $dibuat += $this->sinkronSantri($santri, $tarif, $bulanList, $rincian);
+            $jumlah = $this->sinkronSantri($santri, $tarif, $bulanList, $rincian);
+            $dibuat += $jumlah;
+            $this->notifikasi->tagihanDiterbitkan($santri, $jumlah, Semester::labelPeriode($tarif->tahun_ajaran, $tarif->semester));
         });
 
         return $dibuat;
@@ -97,6 +104,7 @@ final class SinkronTagihanService
                     'semester' => $tarif->semester,
                     'nominal' => $rincian[$urutan],
                     'jatuh_tempo' => $item['jatuh_tempo']->toDateString(),
+                    'diterbitkan_pada' => now()->toDateString(),
                 ],
             );
 

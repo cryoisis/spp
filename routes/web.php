@@ -46,6 +46,7 @@ Route::middleware(['auth', 'role:bendahara'])
 
         Route::get('tarif', [TarifController::class, 'index'])->name('tarif.index');
         Route::post('tarif', [TarifController::class, 'store'])->name('tarif.store');
+        Route::post('tarif/terbitkan', [TarifController::class, 'terbitkan'])->name('tarif.terbitkan');
 
         Route::get('santri', [SantriController::class, 'index'])->name('santri.index');
         Route::get('santri/tambah', [SantriController::class, 'create'])->name('santri.create');
@@ -104,7 +105,11 @@ Route::middleware(['auth', 'role:santri_wali'])
     ->prefix('portal')
     ->name('portal.')
     ->group(function () {
+        Route::get('/', [PortalController::class, 'dashboard'])->name('dashboard');
         Route::get('tagihan', [PortalController::class, 'tagihan'])->name('tagihan');
         Route::get('transaksi', [PortalController::class, 'transaksi'])->name('transaksi');
         Route::get('transaksi/{transaksi}', [PortalController::class, 'transaksiShow'])->name('transaksi.show');
+        Route::get('notifikasi', [PortalController::class, 'notifikasi'])->name('notifikasi');
+        Route::post('notifikasi/{notifikasi}/baca', [PortalController::class, 'bacaNotifikasi'])->name('notifikasi.baca');
+        Route::post('notifikasi/baca-semua', [PortalController::class, 'bacaSemuaNotifikasi'])->name('notifikasi.baca-semua');
     });

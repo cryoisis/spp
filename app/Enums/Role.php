@@ -22,7 +22,7 @@ enum Role: string
         return match ($this) {
             self::Bendahara => 'bendahara.beranda',
             self::Pimpinan => 'pimpinan.beranda',
-            self::SantriWali => 'portal.tagihan',
+            self::SantriWali => 'portal.dashboard',
         };
     }
 }

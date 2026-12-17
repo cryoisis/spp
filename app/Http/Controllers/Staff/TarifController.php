@@ -9,6 +9,7 @@ use App\Models\LogPerubahanTarif;
 use App\Models\Santri;
 use App\Models\TarifSpp;
 use App\Services\Semester;
+use App\Services\SinkronTagihanService;
 use App\Services\TarifSppService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -70,6 +71,35 @@ class TarifController extends Controller
             ])
             ->with('sukses', 'Tarif '.Semester::labelPeriode($tarif->tahun_ajaran, $tarif->semester)
                 .' sebesar '.rupiah($tarif->nominal_semester).' disimpan. Tagihan santri aktif telah disinkronkan.');
+    }
+
+    public function terbitkan(Request $request, SinkronTagihanService $sinkronTagihan): RedirectResponse
+    {
+        $data = $request->validate([
+            'tahun_ajaran' => ['required', 'string', 'max:9'],
+            'semester' => ['required', 'in:ganjil,genap'],
+        ]);
+
+        $tarif = TarifSpp::query()
+            ->where('tahun_ajaran', $data['tahun_ajaran'])
+            ->where('semester', $data['semester'])
+            ->first();
+
+        if ($tarif === null) {
+            return redirect()
+                ->route('bendahara.tarif.index', $data)
+                ->with('gagal', 'Simpan tarif terlebih dahulu sebelum menerbitkan tagihan.');
+        }
+
+        $jumlah = $sinkronTagihan->untukTarif($tarif);
+
+        $pesan = $jumlah > 0
+            ? "{$jumlah} tagihan baru berhasil diterbitkan untuk ".Semester::labelPeriode($tarif->tahun_ajaran, $tarif->semester).'.'
+            : 'Tidak ada tagihan baru. Semua tagihan untuk periode ini sudah ada.';
+
+        return redirect()
+            ->route('bendahara.tarif.index', $data)
+            ->with('sukses', $pesan);
     }
 
     /**

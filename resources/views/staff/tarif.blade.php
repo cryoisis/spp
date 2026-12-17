@@ -1,4 +1,4 @@
-@extends('layouts.staff')
+﻿@extends('layouts.staff')
 
 @php
     $area = staff_area();
@@ -6,7 +6,7 @@
 @endphp
 
 @section('judul', 'Tarif Semester')
-@section('subjudul', 'Nominal global per semester — '.$labelPeriode)
+@section('subjudul', 'Nominal global per semester â€” '.$labelPeriode)
 
 @section('konten')
     <x-card>
@@ -88,11 +88,35 @@
         </x-card>
 
         <div class="space-y-6">
+            <x-card judul="Penerbitan tagihan" keterangan="Buat tagihan bulanan untuk santri aktif pada periode ini.">
+                <p class="text-sm text-slate-600">
+                    Tagihan dibuat berdasarkan tarif periode <span class="font-medium text-slate-900">{{ $labelPeriode }}</span>.
+                    Sistem tidak akan membuat tagihan ganda (idempoten).
+                </p>
+
+                @if (bisa_mutasi())
+                    <form method="POST" action="{{ route('bendahara.tarif.terbitkan') }}" class="mt-4"
+                        onsubmit="return confirm('Terbitkan tagihan untuk seluruh santri aktif pada periode {{ $labelPeriode }}?');">
+                        @csrf
+                        <input type="hidden" name="tahun_ajaran" value="{{ $periode['tahun_ajaran'] }}">
+                        <input type="hidden" name="semester" value="{{ $periode['semester'] }}">
+                        <x-button type="submit" icon="receipt" :disabled="! $tarif">Terbitkan tagihan periode ini</x-button>
+                    </form>
+                    @if (! $tarif)
+                        <p class="mt-2 text-xs text-amber-700">Simpan tarif periode ini terlebih dahulu sebelum menerbitkan tagihan.</p>
+                    @endif
+                @else
+                    <p class="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-600">
+                        Penerbitan tagihan dilakukan oleh Bendahara.
+                    </p>
+                @endif
+            </x-card>
+
             <x-card judul="Aturan tagihan">
                 <ul class="space-y-3 text-sm text-slate-600">
                     <li class="flex gap-2">
                         <x-icon name="check-circle" class="mt-0.5 size-4 shrink-0 text-mic-600" />
-                        <span>Tagihan terbentuk otomatis saat tarif disimpan atau santri ditambahkan.</span>
+                        <span>Tagihan dapat diterbitkan manual dari halaman ini, dan juga disinkronkan otomatis saat tarif disimpan atau santri ditambahkan.</span>
                     </li>
                     <li class="flex gap-2">
                         <x-icon name="check-circle" class="mt-0.5 size-4 shrink-0 text-mic-600" />
@@ -104,7 +128,7 @@
                     </li>
                     <li class="flex gap-2">
                         <x-icon name="check-circle" class="mt-0.5 size-4 shrink-0 text-mic-600" />
-                        <span>Sinkronisasi bersifat idempoten — tidak membuat tagihan ganda.</span>
+                        <span>Sinkronisasi bersifat idempoten â€” tidak membuat tagihan ganda.</span>
                     </li>
                 </ul>
             </x-card>
@@ -116,7 +140,7 @@
                     <ul class="-my-3 divide-y divide-slate-100 text-sm">
                         @foreach ($logPerubahan as $log)
                             <li class="py-3">
-                                <p class="font-medium text-slate-900">{{ rupiah($log->nominal_lama) }} → {{ rupiah($log->nominal_baru) }}</p>
+                                <p class="font-medium text-slate-900">{{ rupiah($log->nominal_lama) }} â†’ {{ rupiah($log->nominal_baru) }}</p>
                                 <p class="text-xs text-slate-500">{{ waktu_indonesia($log->created_at) }} oleh {{ $log->user?->name ?? 'Pengguna' }}</p>
                             </li>
                         @endforeach
@@ -155,3 +179,4 @@
         </script>
     @endif
 @endsection
+

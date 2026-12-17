@@ -1,9 +1,12 @@
 @php
     $pengguna = auth()->user();
+    $belumDibaca = $pengguna?->notifikasis()->whereNull('dibaca_pada')->count() ?? 0;
 
     $menuPortal = [
+        ['rute' => 'portal.dashboard', 'label' => 'Dashboard', 'ikon' => 'home', 'aktif' => request()->routeIs('portal.dashboard')],
         ['rute' => 'portal.tagihan', 'label' => 'Tagihan Saya', 'ikon' => 'receipt', 'aktif' => request()->routeIs('portal.tagihan') || request()->routeIs('portal.transaksi.show')],
         ['rute' => 'portal.transaksi', 'label' => 'Transaksi Saya', 'ikon' => 'history', 'aktif' => request()->routeIs('portal.transaksi')],
+        ['rute' => 'portal.notifikasi', 'label' => 'Notifikasi', 'ikon' => 'bell', 'aktif' => request()->routeIs('portal.notifikasi'), 'badge' => $belumDibaca],
     ];
 @endphp
 <!DOCTYPE html>
@@ -51,7 +54,10 @@
                         class="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium transition {{ $menu['aktif'] ? 'bg-white/10 text-white' : 'text-mic-200 hover:bg-white/5 hover:text-white' }}"
                     >
                         <x-icon :name="$menu['ikon']" class="size-4" />
-                        {{ $menu['label'] }}
+                        <span>{{ $menu['label'] }}</span>
+                        @if (($menu['badge'] ?? 0) > 0)
+                            <span class="inline-flex min-w-5 items-center justify-center rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-white">{{ $menu['badge'] }}</span>
+                        @endif
                     </a>
                 @endforeach
             </div>

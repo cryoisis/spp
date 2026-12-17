@@ -22,6 +22,8 @@ use Illuminate\Validation\ValidationException;
  */
 final class PembayaranService
 {
+    public function __construct(private NotifikasiService $notifikasi) {}
+
     /**
      * @param  array<int, int|string>  $tagihanIds
      */
@@ -118,7 +120,10 @@ final class PembayaranService
                 'keterangan' => 'Pembayaran dicatat untuk tagihan: '.implode(', ', $rincian).'.',
             ]);
 
-            return $transaksi->load(['santri', 'details.tagihan', 'dicatatOleh', 'dokumens', 'logs.user']);
+            $transaksi->load(['santri', 'details.tagihan', 'dicatatOleh', 'dokumens', 'logs.user']);
+            $this->notifikasi->pembayaranDicatat($transaksi);
+
+            return $transaksi;
         });
     }
 }

@@ -51,6 +51,14 @@ class User extends Authenticatable
         return $this->hasMany(LoginIdentifier::class);
     }
 
+    /**
+     * @return HasMany<Notifikasi, $this>
+     */
+    public function notifikasis(): HasMany
+    {
+        return $this->hasMany(Notifikasi::class)->latest();
+    }
+
     public function isBendahara(): bool
     {
         return $this->role === Role::Bendahara;
