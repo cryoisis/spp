@@ -26,7 +26,13 @@
     <header class="bg-mic-950 text-white">
         <div class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
             <div class="flex min-w-0 items-center gap-3">
-                <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-xs font-bold">SPP</span>
+                <img
+                    src="{{ asset('images/logo-spp.png') }}"
+                    alt="Logo {{ config('spp.nama_lembaga') }}"
+                    class="size-9 shrink-0 rounded-lg object-contain"
+                    width="36"
+                    height="36"
+                >
                 <div class="min-w-0">
                     <p class="truncate text-sm font-semibold">{{ config('spp.nama_lembaga') }}</p>
                     <p class="truncate text-xs text-mic-300">Portal Santri &amp; Wali</p>

@@ -9,7 +9,13 @@
 <body class="min-h-full font-sans text-slate-800 antialiased">
     <main class="flex min-h-screen items-center justify-center px-4 py-10">
         <div class="w-full max-w-sm space-y-6 text-center">
-            <span class="mx-auto inline-flex size-12 items-center justify-center rounded-lg bg-mic-950 text-sm font-bold text-white">SPP</span>
+            <img
+                src="{{ asset('images/logo-spp.png') }}"
+                alt="Logo {{ config('spp.nama_lembaga', config('app.name')) }}"
+                class="mx-auto size-12 rounded-lg object-contain"
+                width="48"
+                height="48"
+            >
             <div>
                 <h1 class="text-lg font-semibold text-slate-900">{{ config('spp.nama_lembaga', config('app.name')) }}</h1>
                 <p class="mt-1 text-sm text-slate-500">Sistem Informasi Pembayaran SPP</p>

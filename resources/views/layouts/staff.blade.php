@@ -27,7 +27,13 @@
             class="fixed inset-y-0 left-0 z-50 flex w-64 max-w-[85vw] -translate-x-full flex-col bg-mic-950 text-mic-100 transition-transform duration-200 data-[terbuka=true]:translate-x-0 motion-reduce:transition-none lg:sticky lg:top-0 lg:z-auto lg:h-screen lg:max-w-none lg:shrink-0 lg:translate-x-0"
         >
             <div class="flex h-16 shrink-0 items-center gap-3 border-b border-white/10 px-4">
-                <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-xs font-bold text-white">SPP</span>
+                <img
+                    src="{{ asset('images/logo-spp.png') }}"
+                    alt="Logo {{ config('spp.nama_lembaga') }}"
+                    class="size-9 shrink-0 rounded-lg object-contain"
+                    width="36"
+                    height="36"
+                >
                 <div class="min-w-0 flex-1">
                     <p class="truncate text-sm font-semibold text-white">{{ config('spp.nama_lembaga') }}</p>
                     <p class="truncate text-xs text-mic-300">Pembukuan SPP</p>

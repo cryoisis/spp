@@ -10,7 +10,13 @@
     <main class="flex min-h-screen items-center justify-center px-4 py-10">
         <div class="w-full max-w-sm space-y-6">
             <header class="flex flex-col items-center gap-3 text-center">
-                <span class="inline-flex size-12 items-center justify-center rounded-lg bg-mic-950 text-sm font-bold text-white">SPP</span>
+                <img
+                    src="{{ asset('images/logo-spp.png') }}"
+                    alt="Logo {{ config('spp.nama_lembaga') }}"
+                    class="size-12 rounded-lg object-contain"
+                    width="48"
+                    height="48"
+                >
                 <div>
                     <h1 class="text-lg font-semibold text-slate-900">{{ config('spp.nama_lembaga') }}</h1>
                     <p class="text-sm text-slate-500">Sistem Informasi Pembayaran SPP</p>
